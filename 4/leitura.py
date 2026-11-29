@@ -29,13 +29,16 @@ def ler_dados():
                         "O número de subintervalos tem de ser >= 1.")
                 X = [primeiro_x + i *
                      (ultimo_x - primeiro_x) / n for i in range(n + 1)]
-                f = ler_funcao()
-                Y = [f(x) for x in X]
+                f, exp = ler_funcao()
+
+                Y = []
+                for x in X:
+                    Y.append(f(x))
 
         if len(X) < 2:
             raise ValueError("São precisos pelo menos 2 pontos.")
 
-        return X, Y, f
+        return X, Y
 
 
 def passo_constante(X):
@@ -47,6 +50,15 @@ def passo_constante(X):
             raise ValueError(
                 "Os valores de x têm de ser igualmente espaçados.")
     return h
+
+
+def ler_numero_unico(prompt):
+    while True:
+        entrada = input(prompt).strip().replace(",", ".")
+        try:
+            return float(entrada)
+        except ValueError:
+            print("Por favor, insira um número válido.")
 
 
 def ler_numeros(texto):
@@ -112,9 +124,9 @@ def ler_tipo_de_formula(fechadas, abertas):
 
 def ler_intervalo_integracao(xs):
     while True:
-        limite_inferior = ler_numeros(
+        limite_inferior = ler_numero_unico(
             f"Limite inferior ({xs[0]:g} a {xs[-1]:g}): ")
-        limite_superior = ler_numeros(
+        limite_superior = ler_numero_unico(
             f"Limite superior ({xs[0]:g} a {xs[-1]:g}): ")
 
         i = indice_de_x(xs, limite_inferior)

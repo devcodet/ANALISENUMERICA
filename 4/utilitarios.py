@@ -1,6 +1,6 @@
 import math
-from newcotesfechada import obter_nome_fechada, newton_cotes_fechada
-from newtoncortesaberta import obter_nome_aberta, newton_cotes_aberta
+from newtoncotesfechada import obter_nome_fechada, newton_cotes_fechada
+from newtoncotesaberta import obter_nome_aberta, newton_cotes_aberta
 
 N_FECHADAS = (1, 2, 3, 4)
 N_ABERTAS = (0, 1, 2, 3)
@@ -40,6 +40,7 @@ def formulas_aplicaveis(M):
 
 
 def mostrar_aplicabilidade(M, fechadas, abertas):
+
     print("FECHADAS")
     for n in N_FECHADAS:
         if n in fechadas:
@@ -47,18 +48,19 @@ def mostrar_aplicabilidade(M, fechadas, abertas):
             print(f"{nome} com n = {n} é aplicável!")
         else:
             print(
-                f"N={n}, Nenhuma é aplicável (porque {M} não é múltiplo de {n})")
+                f"{nome} com n={n} não é aplicável (porque {M} não é múltiplo de {n + 2})")
+
     print("ABERTAS")
     for n in N_ABERTAS:
         if n in abertas:
             nome = obter_nome_aberta(n)
-            print(f"{nome} com n = {n}: aplicável")
+            print(f"{nome} com n = {n} é aplicável")
         else:
             print(
-                f"N={n}, Nenhuma é aplicável (porque {M} não é múltiplo de {n + 2})")
+                f"{nome} com n={n} não é aplicável (porque {M} não é múltiplo de {n + 2})")
 
 
-def calcular_e_mostrar(tipo, n, ys, h, limite_inferior, limite_superior, f):
+def calcular_e_mostrar(tipo, n, ys, h, limite_inferior, limite_superior):
     if tipo == "F":
         resultado = newton_cotes_fechada(ys, h, n)
         nome = obter_nome_fechada(n)
@@ -67,16 +69,15 @@ def calcular_e_mostrar(tipo, n, ys, h, limite_inferior, limite_superior, f):
         nome = obter_nome_aberta(n)
 
     print(
-        f"\n {nome} com n={n} em [{limite_inferior:g}, {limite_superior:g}]: valor do integral de {f} ≈ {resultado:.10g}")
+        f"{nome} com n={n} em [{limite_inferior:g}, {limite_superior:g}]: resultado do valor do integral ≈ {resultado:.10g}")
 
 
 def pedir_continuacao():
-    """Devolve '1' (outra fórmula), '2' (outro intervalo), '3' (novos dados) ou '0' (sair)."""
-    print("\nO que pretende fazer a seguir?")
-    print("  1 - Usar outra fórmula no mesmo intervalo")
-    print("  2 - Escolher outro intervalo da mesma tabela")
-    print("  3 - Começar com novos dados")
-    print("  0 - Terminar o programa")
+    print("O que pretende fazer a seguir?")
+    print("1 - USAR OUTRA FORMULA NO MESMO INTERVALO")
+    print("2 - OUTRO INTERVALO MESMA TABELA")
+    print("3 - NOVOS DADOS")
+    print("0 - TERMINAR")
     while True:
         op = input("Opção: ").strip()
         if op in ("0", "1", "2", "3"):

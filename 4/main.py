@@ -1,25 +1,27 @@
-from leitura import ler_dados, ler_intervalo_integracao
+from leitura import ler_dados, ler_intervalo_integracao, ler_tipo_de_formula, passo_constante, ler_continuacao
 from escrita import mostrar_tabela
-from utilitarios import formulas_aplicaveis, mostrar_aplicabilidade, ler_tipo_de_formula, calcular_e_mostrar, passo_constante, ler_continuacao
+from utilitarios import formulas_aplicaveis, mostrar_aplicabilidade, calcular_e_mostrar
 
 
 def main():
-    xs, ys, f = ler_dados()
-    h = passo_constante(xs)
-
-    N = len(xs) - 1
-    mostrar_tabela(xs, ys)
-    print(f"\nh = {h:g}, {N} subintervalo(s), x de {xs[0]:g} a {xs[-1]:g}")
-
     while True:
-        op = executar_no_intervalo(xs, ys, h, f)
-        if op != "2":
-            break
+        xs, ys = ler_dados()
+        h = passo_constante(xs)
+
+        N = len(xs) - 1
+        mostrar_tabela(xs, ys)
+        print(f"\nh = {h:g}, {N} subintervalo(s), x de {xs[0]:g} a {xs[-1]:g}")
+
+        while True:
+            op = executar_no_intervalo(xs, ys, h, N)
+            if op != "2":
+                break
+
         if op != "3":
             break
 
 
-def executar_no_intervalo(xs, ys, h, f):
+def executar_no_intervalo(xs, ys, h, N):
     limite_inferior, limite_superior = ler_intervalo_integracao(xs)
     M = limite_superior - limite_inferior
     ys_ab = ys[limite_inferior:limite_superior + 1]
@@ -37,8 +39,7 @@ def executar_no_intervalo(xs, ys, h, f):
                            ys_ab,
                            h,
                            xs[limite_inferior],
-                           xs[limite_superior],
-                           f)
+                           xs[limite_superior])
         op = ler_continuacao()
 
         if op != "1":
