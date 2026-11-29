@@ -18,6 +18,7 @@ def ler_numero(mensagem, positivo=False) -> float:
             continue
         return numero
 
+
 def ler_inteiro_positivo(mensagem) -> int:
     while True:
         texto = input(mensagem)
@@ -33,16 +34,19 @@ def ler_inteiro_positivo(mensagem) -> int:
         else:
             return numero
 
+
 def ler_tamanho_matriz() -> int:
 
     while True:
 
-        n = input("\nInsira o número de equações e incógnitas do sistema(linhas e colunas da matriz):").strip()
+        n = input(
+            "\nInsira o número de equações e incógnitas do sistema(linhas e colunas da matriz):").strip()
 
         try:
             return validar_tamanho_matriz(n)
         except ValueError as e:
             print(f"\nFormato inválido: {e}")
+
 
 def ler_matriz(n: int) -> list[list[float]]:
 
@@ -50,7 +54,8 @@ def ler_matriz(n: int) -> list[list[float]]:
 
     for i in range(n):
         while True:
-            linha = input(f"\nInsira os {n} valores da linha {i + 1} da matriz dos coeficientes A, separados por ';': ").strip().split(';')
+            linha = input(
+                f"\nInsira os {n} valores da linha {i + 1} da matriz dos coeficientes A, separados por ';': ").strip().split(';')
 
             if len(linha) != n:
                 print(f"\nErro: Insira exatamente {n} valores.")
@@ -61,14 +66,16 @@ def ler_matriz(n: int) -> list[list[float]]:
                 validar_matriz(matriz, n)
                 break
             except ValueError as e:
-                print(f"\nMatriz inválida. {e}. Tente novamente.")  
+                print(f"\nMatriz inválida. {e}. Tente novamente.")
 
-    return matriz 
+    return matriz
+
 
 def ler_vetor(tamanho: int, descricao: str = "do vetor dos termos independentes B") -> list[float]:
 
     while True:
-        linha = input(f"\nInsira os {tamanho} valores {descricao}, separados por ';': ").strip().split(';')
+        linha = input(
+            f"\nInsira os {tamanho} valores {descricao}, separados por ';': ").strip().split(';')
 
         if len(linha) != tamanho:
             print(f"\nErro: Insira exatamente {tamanho} valores.")
@@ -83,6 +90,7 @@ def ler_vetor(tamanho: int, descricao: str = "do vetor dos termos independentes 
 
     return vetor
 
+
 def ler_metodo() -> str:
     while True:
         print("1 - Método iterativo de Jacobi")
@@ -96,20 +104,53 @@ def ler_metodo() -> str:
         else:
             print("\nOpção inválida. Digite 1 ou 2.")
 
+
 def ler_tolerancia_iteracoes() -> tuple[str, str, float, int]:
     while True:
-        tipo_erro = input("Tipo de erro (a - absoluto, r - relativo): ").strip().lower()
+        tipo_erro = input(
+            "Tipo de erro (a - absoluto, r - relativo): ").strip().lower()
         if tipo_erro in ("a", "r"):
             break
         print("\nDigite 'a' ou 'r'.")
 
     while True:
-        tipo_norma = input("Tipo de norma utilizada (s - soma, e - euclidiana, m - do máximo): ").strip().lower()
+        tipo_norma = input(
+            "Tipo de norma utilizada (s - soma, e - euclidiana, m - do máximo): ").strip().lower()
         if tipo_norma in ("s", "e", "m"):
             break
         print("\nDigite 's', 'e' ou 'm'.")
-        
-    tolerancia = ler_numero("Tolerância pretendida (ex.: 1e-6): ", positivo=True)
+
+    tolerancia = ler_numero(
+        "Tolerância pretendida (ex.: 1e-6): ", positivo=True)
     max_iter = ler_inteiro_positivo("Número máximo de iterações: ")
 
     return tipo_erro, tipo_norma, tolerancia, max_iter
+
+
+def ler_intervalo_integracao(xs):
+    h = xs[1] - xs[0]
+    while True:
+        try:
+            limite_inferior = float(
+                input("Limite Inferior do Integral: ").replace(",", "."))
+            limite_superior = float(
+                input("Limite Superior do Integral: ").replace(", ", "."))
+        except ValueError:
+            print("Valores inválidos!")
+            continue
+        i = indice_do_ponto(xs, limite_inferior, h)
+        j = indice_do_ponto(xs, limite_superior, h)
+        if i is None or j is None:
+            print(
+                f"a e b têm de ser pontos da tabela (x de {xs[0]:g} a {xs[-1]:g}).")
+        elif j <= i:
+            print("É preciso que a < b.")
+        else:
+            return i, j
+
+
+def indice_do_ponto(xs, valor, h):
+    for i, x in enumerate(xs):
+        if abs(x - valor) <= 1e-9 * max(1.0, abs(h), abs(valor)):
+            return i
+    return None
