@@ -1,9 +1,6 @@
 import math
-from newtoncotesfechada import obter_nome_fechada, newton_cotes_fechada
-from newtoncotesaberta import obter_nome_aberta, newton_cotes_aberta
-
-N_FECHADAS = (1, 2, 3, 4)
-N_ABERTAS = (0, 1, 2, 3)
+from newtoncotesfechada import obter_nome_fechada, obter_ns_fechadas, newton_cotes_fechada
+from newtoncotesaberta import obter_nome_aberta, obter_ns_abertas, newton_cotes_aberta
 
 TRADUCOES = {
     # seno
@@ -33,34 +30,36 @@ def traduzir(texto):
     return texto
 
 
-def formulas_aplicaveis(M):
-    fechadas = [n for n in N_FECHADAS if M % n == 0]
-    abertas = [n for n in N_ABERTAS if M % (n + 2) == 0]
+def verificar_formulas_aplicaveis(amplitude):
+    fechadas = [n for n in obter_ns_fechadas() if amplitude % n == 0]
+    abertas = [n for n in obter_ns_abertas() if amplitude % (n + 2) == 0]
     return fechadas, abertas
 
 
-def mostrar_aplicabilidade(M, fechadas, abertas):
+def mostrar_aplicabilidade(amplitude, fechadas, abertas):
 
+    print("\n")
     print("FECHADAS")
-    for n in N_FECHADAS:
+    for n in obter_ns_fechadas():
+        nome = obter_nome_fechada(n)
         if n in fechadas:
-            nome = obter_nome_fechada(n)
             print(f"{nome} com n = {n} é aplicável!")
         else:
             print(
-                f"{nome} com n={n} não é aplicável (porque {M} não é múltiplo de {n + 2})")
+                f"{nome} com n = {n} não é aplicável! (porque {amplitude} não é múltiplo de {n + 2})")
 
+    print("\n")
     print("ABERTAS")
-    for n in N_ABERTAS:
+    for n in obter_ns_abertas():
+        nome = obter_nome_aberta(n)
         if n in abertas:
-            nome = obter_nome_aberta(n)
-            print(f"{nome} com n = {n} é aplicável")
+            print(f"{nome} com n = {n} é aplicável!")
         else:
             print(
-                f"{nome} com n={n} não é aplicável (porque {M} não é múltiplo de {n + 2})")
+                f"{nome} com n = {n} não é aplicável! (porque {amplitude} não é múltiplo de {n + 2})")
 
 
-def calcular_e_mostrar(tipo, n, ys, h, limite_inferior, limite_superior):
+def calcular_e_mostrar(tipo, n, ys, h, limite_inferior, limite_superior, f):
     if tipo == "F":
         resultado = newton_cotes_fechada(ys, h, n)
         nome = obter_nome_fechada(n)
@@ -68,18 +67,11 @@ def calcular_e_mostrar(tipo, n, ys, h, limite_inferior, limite_superior):
         resultado = newton_cotes_aberta(ys, h, n)
         nome = obter_nome_aberta(n)
 
-    print(
-        f"{nome} com n={n} em [{limite_inferior:g}, {limite_superior:g}]: resultado do valor do integral ≈ {resultado:.10g}")
+    mensagem = f"{nome} com N = {n} no intervalo [{limite_inferior:g}, {limite_superior:g}]: Resultado do valor do integral ≈ {resultado:.10g}"
 
+    if (f != None):
+        mensagem += f" (sendo que f(x) = {f})"
 
-def pedir_continuacao():
-    print("O que pretende fazer a seguir?")
-    print("1 - USAR OUTRA FORMULA NO MESMO INTERVALO")
-    print("2 - OUTRO INTERVALO MESMA TABELA")
-    print("3 - NOVOS DADOS")
-    print("0 - TERMINAR")
-    while True:
-        op = input("Opção: ").strip()
-        if op in ("0", "1", "2", "3"):
-            return op
-        print("Opção inválida. Escolha 0, 1, 2 ou 3.")
+    print("\n")
+    print(mensagem)
+    print("\n")

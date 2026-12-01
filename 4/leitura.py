@@ -1,26 +1,29 @@
 from sympy import symbols, lambdify, sympify
 from utilitarios import traduzir
 import math
+from newtoncotesfechada import obter_nome_fechada
+from newtoncotesaberta import obter_nome_aberta
+
 x = symbols("x")
 
 
 def ler_dados():
     while True:
         modo = input(
-            "Tabela (T) ou Expressão (E)?: ").strip().lower()
+            "TABELA (T) ou FUNÇÃO (F)?: ").strip().lower()
 
-        if (modo not in ("t", "e")):
+        if (modo not in ("t", "f")):
             raise ValueError(
                 "Opção Invalida! Os pontos tem que ser dados por uma Tabela (T) ou por uma expressão (E)")
 
         if modo == "t":
             X = ler_numeros(input("Valores de X (separados por espaços): "))
             Y = ler_numeros(input("Valores de Y (separados por espaços): "))
-
+            exp = None
             if len(X) != len(Y):
                 raise ValueError("x e y têm de ter o mesmo número de valores.")
         else:
-            if modo == "e":
+            if modo == "f":
                 primeiro_x = float(input("1º X: ").replace(",", "."))
                 ultimo_x = float(input("Último X: ").replace(",", "."))
                 n = int(input("Número de subintervalos: "))
@@ -38,7 +41,7 @@ def ler_dados():
         if len(X) < 2:
             raise ValueError("São precisos pelo menos 2 pontos.")
 
-        return X, Y
+        return X, Y, exp
 
 
 def passo_constante(X):
@@ -67,7 +70,7 @@ def ler_numeros(texto):
 
 def ler_funcao():
     while True:
-        texto = input("Função/equação (ex.: x^3 - 2*x - 5  ou  cos(x) = x): ")
+        texto = input("FUNÇÃO (ex.: x^3 - 2*x - 5  ou  cos(x) = x): ")
         texto = traduzir(texto.strip()).replace("==", "=")
 
         if texto.lower().startswith("f(x)"):
@@ -93,26 +96,40 @@ def ler_funcao():
 
 def ler_tipo_de_formula(fechadas, abertas):
     while True:
-        tipo = input("\nFórmula Fechada (F) ou Aberta (A)? ").strip().upper()
+        tipo = input("\nFórmula FECHADA (F) ou ABERTA (A)? ").strip().upper()
 
         if tipo not in ("F", "A"):
-            print("Responda 'F' (Fechada) ou 'A' (Aberta).")
+            print("Responda 'F' (FECHADA) ou 'A' (ABERTA).")
             continue
 
         validos = fechadas if tipo == "F" else abertas
-        nome = "fechadas" if tipo == "F" else "abertas"
-        singular = "fechada" if tipo == "F" else "aberta"
+        nome = "FECHADAS" if tipo == "F" else "ABERTAS"
+        singular = "FECHADA" if tipo == "F" else "ABERTA"
 
         if not validos:
             print(f"Nenhuma fórmula {singular} é aplicável neste intervalo. "
                   "Escolha o outro tipo.")
             continue
 
-        lista = ", ".join(map(str, validos))
+        validos_nomes = []
+        for valido in validos:
+            if (tipo == "F"):
+                validos_nomes.append(
+                    f"N = {valido} -> {obter_nome_fechada(valido)}")
+            else:
+                validos_nomes.append(
+                    f"N = {valido} -> {obter_nome_aberta(valido)}")
+
+        lista = "\n".join(map(str, validos_nomes))
+
+        print("\n")
         while True:
             try:
+                print(f"FÓRMULAS {nome} APLICAVEIS:")
+                print(f"{lista}")
+                print("\n")
                 n = int(
-                    input(f"Valor de n (fórmulas {nome} aplicáveis: {lista}): "))
+                    input(f"INTRODUZA VALOR DE N: "))
             except ValueError:
                 print("Introduza um número inteiro.")
                 continue
@@ -148,11 +165,12 @@ def indice_de_x(xs, valor: float):
 
 
 def ler_continuacao():
-    print("SELECIONE A OPÇÃO")
-    print("1 - Usar outra fórmula no mesmo intervalo")
-    print("2 - Escolher outro intervalo da mesma tabela")
-    print("3 - Começar com novos dados")
-    print("0 - Terminar o programa")
+    print("O QUE PRETENDE FAZER?")
+    print("1 - USAR OUTRA FORMULA NO MESMO INTERVALO")
+    print("2 - OUTRO INTERVALO MESMA TABELA")
+    print("3 - DO INICIO COM NOVOS DADOS")
+    print("0 - TERMINAR")
+
     while True:
         op = input("Opção: ").strip()
         if op in ("0", "1", "2", "3"):
