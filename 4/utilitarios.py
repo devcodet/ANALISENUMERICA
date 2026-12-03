@@ -46,7 +46,7 @@ def mostrar_aplicabilidade(amplitude, fechadas, abertas):
             print(f"{nome} com n = {n} é aplicável!")
         else:
             print(
-                f"{nome} com n = {n} não é aplicável! (porque {amplitude} não é múltiplo de {n + 2})")
+                f"{nome} com n = {n} não é aplicável! (porque {amplitude} não é múltiplo de {n})")
 
     print("\n")
     print("ABERTAS")
@@ -67,11 +67,26 @@ def calcular_e_mostrar(tipo, n, ys, h, limite_inferior, limite_superior, f):
         resultado = newton_cotes_aberta(ys, h, n)
         nome = obter_nome_aberta(n)
 
-    mensagem = f"{nome} com N = {n} no intervalo [{limite_inferior:g}, {limite_superior:g}]: Resultado do valor do integral ≈ {resultado:.10g}"
+    mensagem = f"{nome} com N = {n} no intervalo [{limite_inferior:g}, {limite_superior:g}]: Resultado do valor do integral ≈ {resultado:.6g}"
 
     if (f != None):
         mensagem += f" (sendo que f(x) = {f})"
 
     print("\n")
     print(mensagem)
+
+
+def nos_utilizados(tipo, n, i, j):
+    if tipo == "F":
+        return [list(range(k, k + n + 1)) for k in range(i, j, n)]
+    return [list(range(k + 1, k + n + 2)) for k in range(i, j, n + 2)]
+
+
+def mostrar_nos(tipo, n, xs, ys, i, j):
+    blocos = nos_utilizados(tipo, n, i, j)
+    distintos = sorted({k for bloco in blocos for k in bloco})
+    print(f"\nNÓS UTILIZADOS: ({len(distintos)}}):")
+    for k in distintos:
+        print(f"  x{k} = {xs[k]:g}  (y = {ys[k]:g})")
+
     print("\n")

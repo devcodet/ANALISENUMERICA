@@ -1,6 +1,6 @@
 from leitura import ler_dados, ler_intervalo_integracao, ler_tipo_de_formula, passo_constante, ler_continuacao
 from escrita import mostrar_tabela
-from utilitarios import verificar_formulas_aplicaveis, mostrar_aplicabilidade, calcular_e_mostrar
+from utilitarios import verificar_formulas_aplicaveis, mostrar_aplicabilidade, calcular_e_mostrar, mostrar_nos
 
 
 def main():
@@ -35,7 +35,6 @@ def executar_no_intervalo(xs, ys, h, f):
 
     while True:
         tipo, n = ler_tipo_de_formula(fechadas, abertas)
-
         calcular_e_mostrar(tipo,
                            n,
                            ys_com_limites,
@@ -43,6 +42,10 @@ def executar_no_intervalo(xs, ys, h, f):
                            xs[limite_inferior],
                            xs[limite_superior],
                            f)
+
+        mostrar_nos(tipo, n, xs, ys, limite_inferior, limite_superior)
+
+        print("\n")
 
         op = ler_continuacao()
 
