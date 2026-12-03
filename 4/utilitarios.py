@@ -85,7 +85,7 @@ def nos_utilizados(tipo, n, i, j):
 def mostrar_nos(tipo, n, xs, ys, i, j):
     blocos = nos_utilizados(tipo, n, i, j)
     distintos = sorted({k for bloco in blocos for k in bloco})
-    print(f"\nNÓS UTILIZADOS: ({len(distintos)}}):")
+    print(f"\nNÓS UTILIZADOS: ({len(distintos)}):")
     for k in distintos:
         print(f"  x{k} = {xs[k]:g}  (y = {ys[k]:g})")
 
