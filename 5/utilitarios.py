@@ -61,7 +61,7 @@ def mostrar_resultado(estado, k, x, erro, max_iter, eps, variaveis):
 
     if estado == "MAX_ITER":
         print(
-            f"\nATINGIDO O NÚMERO MÁXIMO DE ITERAÇÕES COM ({max_iter}) ITERACOESSEM SATISFAZER O CRITÉRIO DE PARAGEM.")
+            f"\nATINGIDO O NÚMERO MÁXIMO DE ITERAÇÕES COM ({max_iter}) ITERACOES SEM SATISFAZER O CRITÉRIO DE PARAGEM.")
     if estado == "ERROR":
         print("\nMETODO NÃO PODE CONTINUAR.")
 
