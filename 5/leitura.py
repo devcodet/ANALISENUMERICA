@@ -94,7 +94,7 @@ def ler_funcao(i, variaveis):
     locais = {str(v): v for v in variaveis}
     nomes = ", ".join(map(str, variaveis))
     while True:
-        texto = input(f"f_{i}(x) = ")
+        texto = input(f"f_{i}(x) [expressão nas variáveis {nomes}, ex: exp(x1) + x2 - 1] = ")
         texto = traduzir(texto.strip()).replace("==", "=")
 
         try:
@@ -121,7 +121,7 @@ def ler_continuacao():
     print("0 - TERMINAR")
 
     while True:
-        op = input("OPÇÃO: ").strip()
+        op = input("OPÇÃO [0, 1 ou 2]:").strip()
         if op in ("0", "1", "2"):
             return op
         print("Opção inválida. Escolha 0, 1 ou 2.")
