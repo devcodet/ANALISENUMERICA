@@ -81,20 +81,20 @@ def ler_sistema_equacoes():
 
 def ler_n_equacoes_n_incognitas():
     while True:
-        n = int(input("NUMERO DE EQUAÇÕES E INCÓGNITAS: "))
-
-        if n < 1:
-            raise ValueError(
-                "NUMERO DE EQUAÇÕES e INCÓGNITAS tem de ser >= 1.")
-
-        return n
+        try:
+            n = int(input("NUMERO DE EQUAÇÕES E INCÓGNITAS [inteiro >= 1]: "))
+            if n >= 1:
+                return n
+        except ValueError:
+            pass
+        print("TEM QUE SER UM INTEIRO MAIOR OU IGUAL A 1.")
 
 
 def ler_funcao(i, variaveis):
     locais = {str(v): v for v in variaveis}
     nomes = ", ".join(map(str, variaveis))
     while True:
-        texto = input(f"F(x{i}) = ")
+        texto = input(f"f_{i}(x) = ")
         texto = traduzir(texto.strip()).replace("==", "=")
 
         try:

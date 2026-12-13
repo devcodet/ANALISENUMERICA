@@ -23,24 +23,24 @@ def main():
             print("\nSISTEMA CONFIRMADO!")
             x0 = None
 
-            print("\n SISTEMA DE EQUAÇÕES:")
-            for i, f in enumerate(funcoes):
-                print(f" [ F(x{i + 1}) = {f} ]")
+            print("\nSISTEMA DE EQUAÇÕES:")
+            for i, f in enumerate(funcoes, 1):
+                print(f" [ f_{i}(x) = {f} ]")
 
-            x0 = ler_aproximacao_inicial(n, x0)
-            print("x^(0) =", " ".join(f"{v:g}" for v in x0))
+        x0 = ler_aproximacao_inicial(n, x0)
+        print("x^(0) =", " ".join(f"{v:g}" for v in x0))
 
-            criterio = ler_criterio_paragem(criterio)
-            max_iter, eps = criterio
+        criterio = ler_criterio_paragem(criterio)
+        max_iter, eps = criterio
 
-            estado, k, x, erro = aplicar_metodo_newton(
-                n,
-                variaveis,
-                funcoes,
-                jacobiana,
-                x0,
-                max_iter,
-                eps)
+        estado, k, x, erro = aplicar_metodo_newton( 
+            n,
+            variaveis,
+            funcoes,
+            jacobiana,
+            x0,
+            max_iter,
+            eps)
 
         mostrar_resultado(estado, k, x, erro, max_iter, eps, variaveis)
         opcao = ler_continuacao()
